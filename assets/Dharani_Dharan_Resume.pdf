@@ -1,0 +1,84 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 5 0 R >> >> /MediaBox [0 0 595.28 841.89] /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1100 >>
+stream
+BT
+/F1 22 Tf
+50 780 Td
+(DHARANIDHARAN M) Tj
+/F1 14 Tf
+0 -25 Td
+(Electronics & Communication Engineer) Tj
+/F1 10 Tf
+0 -18 Td
+(Email: dharani@example.com | Portals: Dharani Portfolio) Tj
+0 -30 Td
+(========================================================) Tj
+/F1 12 Tf
+0 -25 Td
+(EDUCATION) Tj
+/F1 11 Tf
+0 -18 Td
+(Sona College of Technology | B.E. in ECE (2024 - Present)) Tj
+0 -15 Td
+(Performance Metric: 8.28 CGPA) Tj
+/F1 10 Tf
+0 -25 Td
+(Lotus Matriculation Hr. Sec. School | HSC (2023 - 2024)) Tj
+0 -15 Td
+(Performance Metric: 90%) Tj
+/F1 10 Tf
+0 -25 Td
+(Lotus Matriculation Hr. Sec. School | SSLC (2021 - 2022)) Tj
+0 -15 Td
+(Performance Metric: 90.8%) Tj
+0 -30 Td
+(========================================================) Tj
+/F1 12 Tf
+0 -25 Td
+(TECHNICAL SKILLS) Tj
+/F1 10 Tf
+0 -18 Td
+(Languages: C, Python, JavaScript, Java) Tj
+0 -15 Td
+(Web Dev: HTML, CSS, JavaScript, Node.js, React) Tj
+0 -15 Td
+(Core Engineering: Embedded Systems, IoT, PCB Design, Circuit Analysis) Tj
+0 -30 Td
+(========================================================) Tj
+/F1 12 Tf
+0 -25 Td
+(PORTALS / PROJECTS) Tj
+/F1 10 Tf
+0 -18 Td
+(1. Smart Bus Tracking System (ESP32, GPS/GPRS, MQTT, Telemetry)) Tj
+0 -15 Td
+(2. IoT Smart Energy Meter (Arduino, PZEM Sensor, Firebase)) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000056 00000 n 
+0000000111 00000 n 
+0000000216 00000 n 
+0000001391 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1469
+%%EOF

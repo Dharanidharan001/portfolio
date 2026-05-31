@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+       ======================================================================
+       EASY EDIT: WEBSITE HEAD METADATA
+       - Change the text inside <title>...</title> to change the browser tab name.
+       - Change the content="..." inside <meta name="description"> for search engines.
+       ======================================================================
+    -->
+    <title>Dharani dharan | ECE Engineer & Web Developer Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Dharanidharan - ECE Student">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyberdark: 'hsl(240, 20%, 2%)',
+                        cybergray: 'hsl(240, 16%, 4%)',
+                        cyan: {
+                            400: 'rgba(var(--neon-cyan-rgb), <alpha-value>)',
+                            500: 'rgba(var(--neon-cyan-rgb), <alpha-value>)',
+                        },
+                        purple: {
+                            400: 'rgba(var(--neon-purple-rgb), <alpha-value>)',
+                            500: 'rgba(var(--neon-purple-rgb), <alpha-value>)',
+                        },
+                        magenta: {
+                            400: 'rgba(var(--neon-magenta-rgb), <alpha-value>)',
+                            500: 'rgba(var(--neon-magenta-rgb), <alpha-value>)',
+                        },
+                        blue: {
+                            400: 'rgba(var(--neon-blue-rgb), <alpha-value>)',
+                            500: 'rgba(var(--neon-blue-rgb), <alpha-value>)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GSAP for Spring Motion & Scroll Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Main Sci-Fi Design System Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+<body>
+
+    <!-- Custom Cursor Telemetry Elements -->
+    <div id="custom-cursor-dot"></div>
+    <div id="custom-cursor-ring"></div>
+
+    <!-- Glowing Background Particles Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Interactive Background Overlays -->
+    <div class="cyber-grid-overlay"></div>
+    <div class="scanline-overlay"></div>
+
+    <!-- 2. Sticky Glass Navigation HUD -->
+    <nav id="navbar-hud"
+        class="fixed top-0 left-1/2 -translate-x-1/2 w-[92%] max-w-7xl z-50 py-3 px-6 mt-4 glass-panel border-white/5 rounded-full flex items-center justify-between shadow-[0_15px_35px_-15px_rgba(0,0,0,0.5)] transition-all duration-700">
+        <!-- Logo -->
+        <a href="#home" class="text-xl font-black tracking-tighter text-white cursor-none">
+            Dharanidharan M  <span class="text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.4)]"> ECE</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <ul class="hidden lg:flex items-center gap-1 font-mono">
+            <li><a href="#home"
+                    class="nav-hud-item text-xs font-semibold px-3 py-1.5 rounded-full text-slate-300 hover:text-cyan-400 transition-colors duration-200 active">Home</a>
+            </li>
+            <li><a href="#about"
+                    class="nav-hud-item text-xs font-semibold px-3 py-1.5 rounded-full text-slate-300 hover:text-cyan-400 transition-colors duration-200">About</a>
+            </li>
+            <li><a href="#skills"
+                    class="nav-hud-item text-xs font-semibold px-3 py-1.5 rounded-full text-slate-300 hover:text-cyan-400 transition-colors duration-200">Skills</a>
+            </li>
+            <li><a href="#projects"
+                    class="nav-hud-item text-xs font-semibold px-3 py-1.5 rounded-full text-slate-300 hover:text-cyan-400 transition-colors duration-200">Projects</a>
+            </li>
+            <li><a href="#certificates"
+                    class="nav-hud-item text-xs font-semibold px-3 py-1.5 rounded-full text-slate-300 hover:text-cyan-400 transition-colors duration-200">Certifications</a>
+            </li>
+            <li><a href="#workshops"
+                    class="nav-hud-item text-xs font-semibold px-3 py-1.5 rounded-full text-slate-300 hover:text-cyan-400 transition-colors duration-200">Workshops</a>
+            </li>
+            <li><a href="#internships"
+                    class="nav-hud-item text-xs font-semibold px-3 py-1.5 rounded-full text-slate-300 hover:text-cyan-400 transition-colors duration-200">Internships</a>
+            </li>
+            <li><a href="#academics"
+                    class="nav-hud-item text-xs font-semibold px-3 py-1.5 rounded-full text-slate-300 hover:text-cyan-400 transition-colors duration-200">Academic</a>
+            </li>
+            <li><a href="#resume"
+                    class="nav-hud-item text-xs font-semibold px-3 py-1.5 rounded-full text-slate-300 hover:text-cyan-400 transition-colors duration-200">Resume</a>
+            </li>
+            <li><a href="#contact"
+                    class="nav-hud-item text-xs font-semibold px-3 py-1.5 rounded-full text-slate-300 hover:text-cyan-400 transition-colors duration-200">Contact</a>
+            </li>
+        </ul>
+           <!-- Mobile Toggle -->
+            <button id="mobile-hamburger" class="lg:hidden flex flex-col gap-1.5 cursor-none"
+                aria-label="Toggle Navigation Panel">
+                <span class="w-6 h-0.5 bg-slate-200 rounded transition-all duration-300"></span>
+                <span class="w-6 h-0.5 bg-slate-200 rounded transition-all duration-300"></span>
+                <span class="w-6 h-0.5 bg-slate-200 rounded transition-all duration-300"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div id="mobile-drawer"
+        class="fixed top-0 left-0 w-full h-screen bg-cyberdark/95 backdrop-blur-md z-40 hidden flex-col justify-center items-center gap-6 font-mono text-lg transition-opacity duration-300">
+        <a href="#home" class="mobile-nav-item text-slate-300 hover:text-cyan-400 tracking-wider">Home</a>
+        <a href="#about" class="mobile-nav-item text-slate-300 hover:text-cyan-400 tracking-wider">About</a>
+        <a href="#skills" class="mobile-nav-item text-slate-300 hover:text-cyan-400 tracking-wider">Skills</a>
+        <a href="#projects" class="mobile-nav-item text-slate-300 hover:text-cyan-400 tracking-wider">Projects</a>
+        <a href="#certificates"
+            class="mobile-nav-item text-slate-300 hover:text-cyan-400 tracking-wider">Certifications</a>
+        <a href="#workshops" class="mobile-nav-item text-slate-300 hover:text-cyan-400 tracking-wider">Workshops</a>
+        <a href="#internships" class="mobile-nav-item text-slate-300 hover:text-cyan-400 tracking-wider">Internships</a>
+        <a href="#academics" class="mobile-nav-item text-slate-300 hover:text-cyan-400 tracking-wider">Academic</a>
+        <a href="#resume" class="mobile-nav-item text-slate-300 hover:text-cyan-400 tracking-wider">Resume</a>
+        <a href="#contact" class="mobile-nav-item text-slate-300 hover:text-cyan-400 tracking-wider">Contact</a>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-7xl mx-auto px-4 md:px-8 relative">
+
+        <!-- Floating Backdrop Ambient Orbs -->
+        <div class="ambient-glow-orb w-[450px] h-[450px] bg-cyan-500 top-[15%] -left-[10%]"></div>
+        <div class="ambient-glow-orb w-[500px] h-[500px] bg-purple-500 bottom-[25%] -right-[15%]"></div>
+        <div class="ambient-glow-orb w-[400px] h-[400px] bg-magenta-500 top-[50%] left-[30%]"></div>
+
+        <!-- 3. Hero Section -->
+        <section id="home"
+            class="min-height-screen py-32 flex flex-col lg:flex-row items-center justify-between gap-12 border-b border-white/5 relative z-10">
+            <!-- Left Info Panel -->
+            <div class="flex-1 text-left flex flex-col items-start gap-4">
+                
+
+                <!-- 
+                   ======================================================================
+                   EASY EDIT: HERO SECTION (MAIN SCREEN)
+                   - Change "DHARANI DHARAN" below to your full name!
+                   - Note: To change the typing titles next to it, open "script.js" and look for "roles"
+                   ======================================================================
+                -->
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white leading-none">
+                    Dharanidharan
+                </h1>
+
+                <h2
+                    class="text-lg md:text-2xl font-medium text-slate-300 flex flex-wrap items-center gap-x-3 gap-y-2 mt-2">
+                    <span>Electronics & Communication Engineer</span>
+                </h2>
+
+                <p class="text-sm md:text-base text-slate-400 max-w-xl mt-4 leading-relaxed">
+                    Synthesizing physical embedded hardware components and advanced cognitive machine learning models
+                    into robust, responsive digital products.
+                </p>
+
+                <!-- Bouncing Signal Waveform Visualizer -->
+                <div class="flex items-center gap-4 mt-6">
+                    <div class="sound-visualizer-container">
+                        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-4 mt-8">
+                    <a href="#projects" class="hud-cyber-btn hud-cyber-btn-cyan cursor-none">
+                        <span>View Projects</span>
+                        <i class="fa-solid fa-microchip"></i>
+                    </a>
+                    <a href="#resume" class="hud-cyber-btn hud-cyber-btn-purple cursor-none">
+                        <span>Download Resume</span>
+                        <i class="fa-solid fa-download"></i>
+                    </a>
+                </div>
+
+                <!-- Social Connectors -->
+                <div class="flex items-center gap-4 mt-8">
+                    <a href="https://github.com" target="_blank" class="social-icon cursor-none"><i
+                            class="fa-brands fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" class="social-icon cursor-none"><i
+                            class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="mailto:dharani@example.com" class="social-icon cursor-none"><i
+                            class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- Right Holographic Ring Profile Grid -->
+            <div class="flex-1 flex justify-center items-center relative py-10">
+                <div class="hud-profile-frame">
+                    <!-- Rotating HUD Rings -->
+                    <div class="hud-ring ring-outer"></div>
+                    <div class="hud-ring ring-middle"></div>
+                    <div class="hud-ring ring-inner"></div>
+
+                    <!-- Profile Frame Wrap -->
+                    <!-- 
+                       ======================================================================
+                       EASY EDIT: PROFILE AVATAR IMAGE
+                       - Place your photo inside the "assets" folder, rename it to "profile.png", 
+                         and it will load automatically inside this holographic orbit!
+                       ======================================================================
+                    -->
+                    <div class="avatar-image-frame p-2">
+                        <img src="assets/profile.png" alt="Dharani Dharan Portrait"
+                            class="w-full h-full object-cover rounded-full">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. About Section -->
+        <section id="about" class="py-24 border-b border-white/5 relative z-10 scroll-mt-20">
+            <h2 class="section-title text-3xl md:text-5xl font-extrabold text-white"><span
+                    class="text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.3)]">About</span> Me</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-12">
+                <!-- Textual Overview -->
+                <!-- 
+                   ======================================================================
+                   EASY EDIT: BIOGRAPHY PARAGRAPHS
+                   - Rewrite the paragraphs below inside <p>...</p> to introduce yourself!
+                   - Use <strong>...</strong> to highlight any text with a clean white color.
+                   ======================================================================
+                -->
+                <div class="lg:col-span-7 glass-panel hud-corner-card p-8 border-white/5">
+                    <div class="card-spotlight"></div>
+                    <div
+                        class="relative z-10 flex flex-col gap-4 text-slate-300 leading-relaxed text-sm md:text-base text-left">
+                        <p>
+                            I am a dharani passionate <strong class="text-white font-semibold">Electronics and Communication
+                                Engineering</strong> student who thrives at the convergence point of physical circuitry
+                            hardware and digital user experiences. My primary focus points include artificial
+                            intelligence systems integration, advanced embedded firmware developments, and writing
+                            clean, fluid frontend code.
+                        </p>
+                        <p>
+                            Driven by a deep curiosity for next-generation automated products, I enjoy researching
+                            creative embedded solutions for challenging real-world systems, crafting clean intuitive
+                            dashboard portals, and experimenting with cloud-linked architectures.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Telemetry Stats Bento Cards -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4 w-full">
+                    <!-- 
+                       ======================================================================
+                       EASY EDIT: BENTO METRICS (STATS CARDS)
+                       - Edit CGPA: Change "10.0" below inside <h3>...</h3>
+                       - Edit Projects: Change data-target="15" below in Card 2 to change the count-up ceiling!
+                       ======================================================================
+                    -->
+                    <!-- Stat Card 1 -->
+                    <div
+                        class="glass-panel p-6 hud-corner-card border-white/5 flex flex-col items-center justify-center text-center">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <i
+                                class="fa-solid fa-graduation-cap text-cyan-400 text-2xl mb-2 drop-shadow-[0_0_6px_rgba(0,240,255,0.3)]"></i>
+                            <h3 class="text-3xl font-extrabold text-white font-mono tracking-tighter" id="stat-cgpa">
+                                8.28</h3>
+                            <p class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-mono">CGPA Score</p>
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 2 -->
+                    <div
+                        class="glass-panel p-6 hud-corner-card border-white/5 flex flex-col items-center justify-center text-center">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <i
+                                class="fa-solid fa-code-branch text-purple-400 text-2xl mb-2 drop-shadow-[0_0_6px_rgba(189,0,255,0.3)]"></i>
+                            <h3 class="text-3xl font-extrabold text-white font-mono tracking-tighter"><span
+                                    class="counter-number" data-target="2">0</span>+</h3>
+                            <p class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-mono">Projects Done</p>
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 3 -->
+                    <div
+                        class="glass-panel p-6 hud-corner-card border-white/5 flex flex-col items-center justify-center text-center">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <i
+                                class="fa-solid fa-award text-magenta-400 text-2xl mb-2 drop-shadow-[0_0_6px_rgba(255,0,127,0.3)]"></i>
+                            <h3 class="text-3xl font-extrabold text-white font-mono tracking-tighter"><span
+                                    class="counter-number" data-target="8">0</span>+</h3>
+                            <p class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-mono">Certificates</p>
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 4 -->
+                    <div
+                        class="glass-panel p-6 hud-corner-card border-white/5 flex flex-col items-center justify-center text-center">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <i
+                                class="fa-solid fa-cubes text-blue-400 text-2xl mb-2 drop-shadow-[0_0_6px_rgba(0,94,255,0.3)]"></i>
+                            <h3 class="text-3xl font-extrabold text-white font-mono tracking-tighter"><span
+                                    class="counter-number" data-target="3">0</span>+</h3>
+                            <p class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-mono">Workshops</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Technical Skills Section -->
+        <section id="skills" class="py-24 border-b border-white/5 relative z-10 scroll-mt-20">
+            <h2 class="section-title text-3xl md:text-5xl font-extrabold text-white"><span
+                    class="text-purple-400 drop-shadow-[0_0_8px_rgba(189,0,255,0.3)]">Technical</span> Skills</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 text-left">
+                <!-- Skill Category 1: Languages -->
+                <div class="tilt-card-wrapper">
+                    <div class="glass-panel p-6 hud-corner-card border-white/5 tilt-card">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <h3
+                                class="text-lg font-bold text-white font-mono flex items-center gap-2 mb-6 border-b border-white/5 pb-2">
+                                <i class="fa-solid fa-code text-cyan-400"></i> Programming Languages
+                            </h3>
+                            <div class="flex flex-col gap-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>C Language</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-cyan-400 shadow-[0_0_6px_var(--neon-cyan)]"
+                                            data-percent="85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>Java Programming</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-cyan-400 shadow-[0_0_6px_var(--neon-cyan)]"
+                                            data-percent="80%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>Python</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-cyan-400 shadow-[0_0_6px_var(--neon-cyan)]"
+                                            data-percent="90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>JavaScript</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-cyan-400 shadow-[0_0_6px_var(--neon-cyan)]"
+                                            data-percent="85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category 2: Web Development -->
+                <div class="tilt-card-wrapper">
+                    <div class="glass-panel p-6 hud-corner-card border-white/5 tilt-card">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <h3
+                                class="text-lg font-bold text-white font-mono flex items-center gap-2 mb-6 border-b border-white/5 pb-2">
+                                <i class="fa-solid fa-laptop-code text-purple-400"></i> Web Development
+                            </h3>
+                            <div class="flex flex-col gap-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>HTML/CSS</span>
+                                        <span>95%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-purple-400 shadow-[0_0_6px_var(--neon-purple)]"
+                                            data-percent="95%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>JavaScript</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-purple-400 shadow-[0_0_6px_var(--neon-purple)]"
+                                            data-percent="90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>node.js</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-purple-400 shadow-[0_0_6px_var(--neon-purple)]"
+                                            data-percent="90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>React JS library</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-purple-400 shadow-[0_0_6px_var(--neon-purple)]"
+                                            data-percent="80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category 3: Tools & Platforms -->
+                <div class="tilt-card-wrapper">
+                    <div class="glass-panel p-6 hud-corner-card border-white/5 tilt-card">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <h3
+                                class="text-lg font-bold text-white font-mono flex items-center gap-2 mb-6 border-b border-white/5 pb-2">
+                                <i class="fa-solid fa-wrench text-magenta-400"></i> Tools & Environment
+                            </h3>
+                            <div class="flex flex-col gap-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>Git Control</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-magenta-400 shadow-[0_0_6px_var(--neon-magenta)]"
+                                            data-percent="85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>GitHub Platform</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-magenta-400 shadow-[0_0_6px_var(--neon-magenta)]"
+                                            data-percent="90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>VS Code Environment</span>
+                                        <span>95%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-magenta-400 shadow-[0_0_6px_var(--neon-magenta)]"
+                                            data-percent="95%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>Figma Design Tool</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-magenta-400 shadow-[0_0_6px_var(--neon-magenta)]"
+                                            data-percent="80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category 4: ECE Core -->
+                <div class="tilt-card-wrapper">
+                    <div class="glass-panel p-6 hud-corner-card border-white/5 tilt-card">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <h3
+                                class="text-lg font-bold text-white font-mono flex items-center gap-2 mb-6 border-b border-white/5 pb-2">
+                                <i class="fa-solid fa-microchip text-blue-400"></i> Core Engineering
+                            </h3>
+                            <div class="flex flex-col gap-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>Embedded Systems & Microchips</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-blue-400 shadow-[0_0_6px_var(--neon-blue)]"
+                                            data-percent="85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>Internet of Things (IoT) Nodes</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-blue-400 shadow-[0_0_6px_var(--neon-blue)]"
+                                            data-percent="90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>Signal Processing Models</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-blue-400 shadow-[0_0_6px_var(--neon-blue)]"
+                                            data-percent="80%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1 text-slate-300">
+                                        <span>Circuit Design & Schematic Interfacing</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div
+                                        class="w-full h-1 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <div class="skill-progress-bar h-full bg-blue-400 shadow-[0_0_6px_var(--neon-blue)]"
+                                            data-percent="85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Featured Projects (Bento Grid) -->
+        <section id="projects" class="py-24 border-b border-white/5 relative z-10 scroll-mt-20">
+            <h2 class="section-title text-3xl md:text-5xl font-extrabold text-white">Featured <span
+                    class="text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.3)]">Projects</span></h2>
+
+            <div class="bento-grid mt-12 text-left">
+
+                <!-- Project 1 (Large Bento Element) -->
+                <div
+                    class="glass-panel p-6 border-white/5 bento-item bento-large flex flex-col justify-between group hover:border-cyan-500/30 transition-all duration-300 relative shadow-lg">
+                    <div class="card-spotlight"></div>
+                    <div class="relative z-10">
+                        <div class="h-48 md:h-64 rounded-lg overflow-hidden border border-white/5 mb-6 relative">
+                            <img src="assets/project_theft.png" alt="Smart Bus Tracking telemetry screen"
+                                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                            <span
+                                class="absolute top-3 left-3 bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-[10px] font-mono py-1 px-3 rounded-full uppercase tracking-wider">Active
+                                Telemetry</span>
+                        </div>
+                        <div class="flex items-start justify-between flex-wrap gap-2">
+                            <h3
+                                class="text-xl md:text-2xl font-bold text-white tracking-tight group-hover:text-cyan-400 transition-colors duration-200">
+                                Smart Bus Tracking System</h3>
+                            <span class="font-mono text-xs text-slate-500 py-1 leading-none uppercase">ID // 01</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-slate-400 mt-3 leading-relaxed">
+                            Robust multi-node tracking network built with ESP32 microcontrollers and high-gain GPS
+                            receivers. The system logs precise geolocation variables and streams them via cellular MQTT
+                            networks directly to active passenger dashboard systems.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4 font-mono text-[10px]">
+                            <span
+                                class="bg-white/5 text-slate-300 py-1 px-2.5 rounded border border-white/5">ESP32</span>
+                            <span
+                                class="bg-white/5 text-slate-300 py-1 px-2.5 rounded border border-white/5">GPS/GPRS</span>
+                            <span
+                                class="bg-white/5 text-slate-300 py-1 px-2.5 rounded border border-white/5">MQTT</span>
+                            <span class="bg-white/5 text-slate-300 py-1 px-2.5 rounded border border-white/5">Web
+                                Telemetry</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 mt-6 border-t border-white/5 pt-4 relative z-10">
+                        <a href="https://github.com" target="_blank"
+                            class="hud-cyber-btn hud-cyber-btn-cyan cursor-none py-1.5 px-4 text-xs font-mono">
+                            <span>Code Repository</span>
+                            <i class="fa-brands fa-github text-xs"></i>
+                        </a>
+                        <a href="https://github.com"
+                            class="font-mono text-xs text-slate-400 hover:text-cyan-400 transition-colors flex items-center gap-1.5 ml-2 cursor-none">
+                            <span>Live Diagnostics</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+
+                <!-- Project 2 (Standard Bento Element) -->
+                <div
+                    class="glass-panel p-6 border-white/5 bento-item flex flex-col justify-between group hover:border-magenta-500/30 transition-all duration-300 relative shadow-lg">
+                    <div class="card-spotlight"></div>
+                    <div class="relative z-10">
+                        <div class="h-40 rounded-lg overflow-hidden border border-white/5 mb-6 relative">
+                            <img src="assets/project_onion.png" alt="Smart Energy monitoring layout screen"
+                                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                            <span
+                                class="absolute top-3 left-3 bg-pink-950/80 border border-pink-500/30 text-pink-400 text-[10px] font-mono py-1 px-3 rounded-full uppercase tracking-wider">IoT
+                                Sensor node</span>
+                        </div>
+                        <div class="flex items-start justify-between flex-wrap gap-2">
+                            <h3
+                                class="text-lg md:text-xl font-bold text-white tracking-tight group-hover:text-pink-400 transition-colors duration-200">
+                                IoT Smart Energy Meter</h3>
+                            <span class="font-mono text-xs text-slate-500 py-1 leading-none uppercase">ID // 03</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                            Low-power electronic energy meter monitoring real-time voltage nodes and digital kilowatt
+                            usage trends, feeding logs onto active web pipelines.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4 font-mono text-[10px]">
+                            <span
+                                class="bg-white/5 text-slate-300 py-1 px-2.5 rounded border border-white/5">Arduino</span>
+                            <span class="bg-white/5 text-slate-300 py-1 px-2.5 rounded border border-white/5">PZEM
+                                Sensor</span>
+                            <span
+                                class="bg-white/5 text-slate-300 py-1 px-2.5 rounded border border-white/5">Firebase</span>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 mt-6 border-t border-white/5 pt-4 relative z-10 font-mono text-xs">
+                        <a href="https://github.com" target="_blank"
+                            class="hud-cyber-btn hud-cyber-btn-cyan cursor-none py-1.5 px-4 text-xs font-mono">
+                            <span>Repository</span>
+                            <i class="fa-brands fa-github text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- 7. Certificates Section -->
+        <section id="certificates" class="py-24 border-b border-white/5 relative z-10 scroll-mt-20">
+            <h2 class="section-title text-3xl md:text-5xl font-extrabold text-white"><span
+                    class="text-magenta-400 drop-shadow-[0_0_8px_rgba(255,0,127,0.3)]">Certificates</span></h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 text-left">
+                <!-- Cert 1 -->
+                <div
+                    class="glass-panel p-6 border-white/5 flex flex-col justify-between group hover:border-cyan-500/20 transition-all duration-300 relative shadow-lg">
+                    <div class="card-spotlight"></div>
+                    <div class="relative z-10 flex flex-col gap-4">
+                        <!-- Preview Image with HUD zoom effect -->
+                        <div class="h-40 rounded-lg overflow-hidden border border-white/5 relative group-hover:border-cyan-500/30 transition-colors duration-300 bg-slate-950/50">
+                            <img src="assets/cert_python.png" alt="Google Python Programming Certification"
+                                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+                            <span
+                                class="font-mono text-[10px] text-cyan-400 uppercase tracking-widest font-bold">Diagnostics
+                                Core</span>
+                            <i
+                                class="fa-brands fa-python text-lg text-slate-400 group-hover:text-cyan-400 transition-colors"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white group-hover:text-cyan-400 transition-colors">
+                                Python Programming</h3>
+                            <p class="text-xs text-slate-400 font-mono mt-1">ISSUER // Google Career Certificates</p>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed font-mono">Date Secured: October 2025</p>
+                    </div>
+                    <button
+                        class="hud-cyber-btn hud-cyber-btn-cyan cursor-none py-1 px-3 text-[10px] font-mono mt-6 w-full text-center flex justify-center cert-zoom-btn"
+                        data-img="assets/cert_python.png" data-title="Google Python Programming Certification">
+                        <span>Verify Telemetry</span>
+                        <i class="fa-solid fa-circle-check"></i>
+                    </button>
+                </div>
+ 
+                <!-- Cert 2 -->
+                <div
+                    class="glass-panel p-6 border-white/5 flex flex-col justify-between group hover:border-purple-500/20 transition-all duration-300 relative shadow-lg">
+                    <div class="card-spotlight"></div>
+                    <div class="relative z-10 flex flex-col gap-4">
+                        <!-- Preview Image with HUD zoom effect -->
+                        <div class="h-40 rounded-lg overflow-hidden border border-white/5 relative group-hover:border-purple-500/30 transition-colors duration-300 bg-slate-950/50">
+                            <img src="assets/cert_cisco.png" alt="Cisco IoT Fundamentals Certification"
+                                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+                            <span
+                                class="font-mono text-[10px] text-purple-400 uppercase tracking-widest font-bold">Network
+                                Protocols</span>
+                            <i
+                                class="fa-solid fa-network-wired text-lg text-slate-400 group-hover:text-purple-400 transition-colors"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white group-hover:text-purple-400 transition-colors">IoT
+                                Fundamentals</h3>
+                            <p class="text-xs text-slate-400 font-mono mt-1">ISSUER // Cisco Networking Academy</p>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed font-mono">Date Secured: December 2025</p>
+                    </div>
+                    <button
+                        class="hud-cyber-btn hud-cyber-btn-purple cursor-none py-1 px-3 text-[10px] font-mono mt-6 w-full text-center flex justify-center cert-zoom-btn"
+                        data-img="assets/cert_cisco.png" data-title="Cisco IoT Fundamentals Certification">
+                        <span>Verify Telemetry</span>
+                        <i class="fa-solid fa-circle-check"></i>
+                    </button>
+                </div>
+ 
+                <!-- Cert 3 -->
+                <div
+                    class="glass-panel p-6 border-white/5 flex flex-col justify-between group hover:border-pink-500/20 transition-all duration-300 relative shadow-lg">
+                    <div class="card-spotlight"></div>
+                    <div class="relative z-10 flex flex-col gap-4">
+                        <!-- Preview Image with HUD zoom effect -->
+                        <div class="h-40 rounded-lg overflow-hidden border border-white/5 relative group-hover:border-pink-500/30 transition-colors duration-300 bg-slate-950/50">
+                            <img src="assets/cert_ibm.png" alt="IBM Full Stack Development Certification"
+                                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+                            <span class="font-mono text-[10px] text-pink-400 uppercase tracking-widest font-bold">Full
+                                Stack</span>
+                            <i
+                                class="fa-solid fa-laptop-code text-lg text-slate-400 group-hover:text-pink-400 transition-colors"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white group-hover:text-pink-400 transition-colors">Full
+                                Stack Development</h3>
+                            <p class="text-xs text-slate-400 font-mono mt-1">ISSUER // IBM / Coursera</p>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed font-mono">Date Secured: January 2026</p>
+                    </div>
+                    <button
+                        class="hud-cyber-btn hud-cyber-btn-purple cursor-none py-1 px-3 text-[10px] font-mono mt-6 w-full text-center flex justify-center cert-zoom-btn"
+                        data-img="assets/cert_ibm.png" data-title="IBM Full Stack Development Certification">
+                        <span>Verify Telemetry</span>
+                        <i class="fa-solid fa-circle-check"></i>
+                    </button>
+                </div>
+ 
+                <!-- Cert 4 -->
+                <div
+                    class="glass-panel p-6 border-white/5 flex flex-col justify-between group hover:border-blue-500/20 transition-all duration-300 relative shadow-lg">
+                    <div class="card-spotlight"></div>
+                    <div class="relative z-10 flex flex-col gap-4">
+                        <!-- Preview Image with HUD zoom effect -->
+                        <div class="h-40 rounded-lg overflow-hidden border border-white/5 relative group-hover:border-blue-500/30 transition-colors duration-300 bg-slate-950/50">
+                            <img src="assets/cert_nptel.png" alt="NPTEL Embedded Systems Basics Certification"
+                                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+                            <span
+                                class="font-mono text-[10px] text-blue-400 uppercase tracking-widest font-bold">Embedded
+                                nodes</span>
+                            <i
+                                class="fa-solid fa-microchip text-lg text-slate-400 group-hover:text-blue-400 transition-colors"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white group-hover:text-blue-400 transition-colors">
+                                Embedded Systems Basics</h3>
+                            <p class="text-xs text-slate-400 font-mono mt-1">ISSUER // NPTEL / IIT Kharagpur</p>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed font-mono">Date Secured: November 2025</p>
+                    </div>
+                    <button
+                        class="hud-cyber-btn hud-cyber-btn-cyan cursor-none py-1 px-3 text-[10px] font-mono mt-6 w-full text-center flex justify-center cert-zoom-btn"
+                        data-img="assets/cert_nptel.png" data-title="NPTEL Embedded Systems Basics Certification">
+                        <span>Verify Telemetry</span>
+                        <i class="fa-solid fa-circle-check"></i>
+                    </button>
+                </div>
+ 
+                <!-- Cert 5 -->
+                <div
+                    class="glass-panel p-6 border-white/5 flex flex-col justify-between group hover:border-cyan-500/20 transition-all duration-300 relative shadow-lg">
+                    <div class="card-spotlight"></div>
+                    <div class="relative z-10 flex flex-col gap-4">
+                        <!-- Preview Image with HUD zoom effect -->
+                        <div class="h-40 rounded-lg overflow-hidden border border-white/5 relative group-hover:border-cyan-500/30 transition-colors duration-300 bg-slate-950/50">
+                            <img src="assets/cert_stanford.png" alt="DeepLearning.AI Machine Learning Specialization"
+                                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+                            <span
+                                class="font-mono text-[10px] text-cyan-400 uppercase tracking-widest font-bold">Cognitive
+                                AI</span>
+                            <i
+                                class="fa-solid fa-brain text-lg text-slate-400 group-hover:text-cyan-400 transition-colors"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white group-hover:text-cyan-400 transition-colors">AI &
+                                Machine Learning</h3>
+                            <p class="text-xs text-slate-400 font-mono mt-1">ISSUER // Stanford / DeepLearning.AI</p>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed font-mono">Date Secured: February 2026</p>
+                    </div>
+                    <button
+                        class="hud-cyber-btn hud-cyber-btn-cyan cursor-none py-1 px-3 text-[10px] font-mono mt-6 w-full text-center flex justify-center cert-zoom-btn"
+                        data-img="assets/cert_stanford.png"
+                        data-title="DeepLearning.AI Machine Learning Specialization">
+                        <span>Verify Telemetry</span>
+                        <i class="fa-solid fa-circle-check"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Workshop Section -->
+        <section id="workshops" class="py-24 border-b border-white/5 relative z-10 scroll-mt-20">
+            <h2 class="section-title text-3xl md:text-5xl font-extrabold text-white"><span
+                    class="text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.3)]">Workshops</span> Log</h2>
+
+            <div class="workshop-timeline max-w-4xl mx-auto mt-12 text-left">
+ 
+                <!-- Node 3 -->
+                <div class="workshop-node group">
+                    <span class="workshop-dot"></span>
+                    <div class="glass-panel p-6 border-white/5 hover:border-pink-500/20 transition-all duration-300">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <span
+                                    class="font-mono text-xs text-pink-400 border border-pink-500/20 bg-pink-950/30 px-3 py-1 rounded">Mar
+                                    2026</span>
+                                <h3 class="text-lg font-bold text-white tracking-tight">Startup Sparks</h3>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-400 mt-2 leading-relaxed">
+                               Gained insights into business model validation, market fit analysis, investor pitch
+structures, and the complete entrepreneurial lifecycle from ideation to funding.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Node 4 -->
+                <div class="workshop-node group">
+                    <span class="workshop-dot"></span>
+                    <div class="glass-panel p-6 border-white/5 hover:border-blue-500/20 transition-all duration-300">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <span
+                                    class="font-mono text-xs text-blue-400 border border-blue-500/20 bg-blue-950/30 px-3 py-1 rounded">Feb
+                                    2026</span>
+                                <h3 class="text-lg font-bold text-white tracking-tight">Industrial training on IoT</h3>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-400 mt-2 leading-relaxed">
+                               Learned ESP32-based IoT architecture design, sensor data pipelines, real-time dashboard implementations, and OTA firmware update protocols.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Node 5 -->
+                <div class="workshop-node group">
+                    <span class="workshop-dot"></span>
+                    <div class="glass-panel p-6 border-white/5 hover:border-cyan-500/20 transition-all duration-300">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <span
+                                    class="font-mono text-xs text-cyan-400 border border-cyan-500/20 bg-cyan-950/30 px-3 py-1 rounded">Mar
+                                    2025</span>
+                                <h3 class="text-lg font-bold text-white tracking-tight">PCB Designing and Assembling</h3>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-400 mt-2 leading-relaxed">
+                                Gained hands on practice for PCB assembling and troubleshooting practices conducted
+                                by SUNSHIV Electronics at our college.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Internship Section -->
+        <section id="internships" class="py-24 border-b border-white/5 relative z-10 scroll-mt-20">
+            <h2 class="section-title text-3xl md:text-5xl font-extrabold text-white">Industrial <span
+                    class="text-purple-400 drop-shadow-[0_0_8px_rgba(189,0,255,0.3)]">Telemetry</span></h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-12 text-left">
+                <!-- Internship 1 -->
+                <div
+                    class="glass-panel p-6 border-white/5 flex flex-col justify-between group hover:border-cyan-500/20 transition-all duration-300 relative shadow-lg">
+                    <div class="card-spotlight"></div>
+                    <div class="relative z-10 flex flex-col gap-4">
+                        <div class="flex justify-between items-start flex-wrap gap-2 border-b border-white/5 pb-3">
+                            <div>
+                                <h3
+                                    class="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors leading-tight">
+                                    Web Development Intern</h3>
+                                <p class="text-xs text-slate-400 font-mono mt-1">Approtech Solutions Ltd</p>
+                            </div>
+                            <span
+                                class="font-mono text-[10px] text-cyan-400 bg-cyan-950/30 border border-cyan-500/20 px-2 py-0.5 rounded uppercase">2
+                                Months</span>
+                        </div>
+
+                        <p class="text-xs text-slate-300 leading-relaxed font-mono">
+                            Collaborated in optimizing dynamic client interfaces, resolving critical flex layout
+                            overflows, and mapping sensor APIs to active web components.
+                        </p>
+
+                        <ul class="text-[11px] text-slate-400 flex flex-col gap-1 mt-2">
+                            <li class="flex items-center gap-1.5"><i
+                                    class="fa-solid fa-chevron-right text-[8px] text-cyan-400"></i> Optimized client
+                                panel elements.</li>
+                            <li class="flex items-center gap-1.5"><i
+                                    class="fa-solid fa-chevron-right text-[8px] text-cyan-400"></i> Interfaced JSON
+                                telemetry feeds.</li>
+                            <li class="flex items-center gap-1.5"><i
+                                    class="fa-solid fa-chevron-right text-[8px] text-cyan-400"></i> Resolved display
+                                break conditions.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 font-mono text-[9px] text-slate-500 border-t border-white/5 pt-3">
+                        TECH // HTML5, CSS3, JavaScript, React API
+                    </div>
+                </div>
+
+                <!-- Internship 2 -->
+                <div
+                    class="glass-panel p-6 border-white/5 flex flex-col justify-between group hover:border-purple-500/20 transition-all duration-300 relative shadow-lg">
+                    <div class="card-spotlight"></div>
+                    <div class="relative z-10 flex flex-col gap-4">
+                        <div class="flex justify-between items-start flex-wrap gap-2 border-b border-white/5 pb-3">
+                            <div>
+                                <h3
+                                    class="text-lg font-bold text-white group-hover:text-purple-400 transition-colors leading-tight">
+                                    IoT Research Intern</h3>
+                                <p class="text-xs text-slate-400 font-mono mt-1">Quantum Tech Labs</p>
+                            </div>
+                            <span
+                                class="font-mono text-[10px] text-purple-400 bg-purple-950/30 border border-purple-500/20 px-2 py-0.5 rounded uppercase">3
+                                Months</span>
+                        </div>
+
+                        <p class="text-xs text-slate-300 leading-relaxed font-mono">
+                            Engineered robust Wi-Fi mesh prototypes, measuring telemetry speeds over varying wireless
+                            loads and analyzing operational limits.
+                        </p>
+
+                        <ul class="text-[11px] text-slate-400 flex flex-col gap-1 mt-2">
+                            <li class="flex items-center gap-1.5"><i
+                                    class="fa-solid fa-chevron-right text-[8px] text-purple-400"></i> Wired sensor
+                                cluster channels.</li>
+                            <li class="flex items-center gap-1.5"><i
+                                    class="fa-solid fa-chevron-right text-[8px] text-purple-400"></i> Tracked battery
+                                voltage decay rates.</li>
+                            <li class="flex items-center gap-1.5"><i
+                                    class="fa-solid fa-chevron-right text-[8px] text-purple-400"></i> Streamed telemetry
+                                points via ESP.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 font-mono text-[9px] text-slate-500 border-t border-white/5 pt-3">
+                        TECH // ESP32, MQTT protocols, Firebase node
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Academic Timeline Section -->
+        <section id="academics" class="py-24 border-b border-white/5 relative z-10 scroll-mt-20">
+            <h2 class="section-title text-3xl md:text-5xl font-extrabold text-white"><span
+                    class="text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.3)]">Academic</span> Journey</h2>
+
+            <div class="edu-timeline max-w-5xl mx-auto mt-12 text-left">
+                <!-- Academic Step 1 -->
+                <div class="edu-item edu-item-left group">
+                    <span class="edu-dot"></span>
+                    <div
+                        class="glass-panel p-6 border-white/5 group-hover:border-cyan-500/20 transition-all duration-300 relative inline-block w-full text-left">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <span class="font-mono text-xs text-cyan-400">2024 - Present</span>
+                            <h3 class="text-lg font-bold text-white mt-1 group-hover:text-cyan-400 transition-colors">
+                                B.E in Electronics & Communication</h3>
+                            <p class="text-xs text-slate-400 font-mono mt-0.5">Sona college of technology</p>
+                            <p class="text-sm font-semibold text-slate-300 mt-2 font-mono">Performance Metric: 8.28 CGPA
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Step 2 -->
+                <div class="edu-item edu-item-right group">
+                    <span class="edu-dot"></span>
+                    <div
+                        class="glass-panel p-6 border-white/5 group-hover:border-purple-500/20 transition-all duration-300 relative inline-block w-full text-left">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <span class="font-mono text-xs text-purple-400">2023 - 2024</span>
+                            <h3 class="text-lg font-bold text-white mt-1 group-hover:text-purple-400 transition-colors">
+                                Higher Secondary Certificate (HSC)</h3>
+                            <p class="text-xs text-slate-400 font-mono mt-0.5">Lotus Matriculation Hr. Sec. School</p>
+                            <p class="text-sm font-semibold text-slate-300 mt-2 font-mono">Performance Metric: 90%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Step 3 -->
+                <div class="edu-item edu-item-left group">
+                    <span class="edu-dot"></span>
+                    <div
+                        class="glass-panel p-6 border-white/5 group-hover:border-pink-500/20 transition-all duration-300 relative inline-block w-full text-left">
+                        <div class="card-spotlight"></div>
+                        <div class="relative z-10">
+                            <span class="font-mono text-xs text-pink-400">2021 - 2022</span>
+                            <h3 class="text-lg font-bold text-white mt-1 group-hover:text-pink-400 transition-colors">
+                                Secondary School Certificate (SSLC)</h3>
+                            <p class="text-xs text-slate-400 font-mono mt-0.5">Lotus Matriculation Hr. Sec. School</p>
+                            <p class="text-sm font-semibold text-slate-300 mt-2 font-mono">Performance Metric: 90.8%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. Resume Download Section -->
+        <section id="resume" class="py-24 border-b border-white/5 relative z-10 scroll-mt-20">
+            <div
+                class="max-w-3xl mx-auto glass-panel p-8 hud-corner-card border-white/5 text-center relative overflow-hidden group shadow-2xl">
+                <div class="card-spotlight"></div>
+
+                <!-- Glowing Pulse Core in background -->
+                <div
+                    class="absolute -top-[50%] -left-[50%] w-[200%] h-[200%] bg-[radial-gradient(circle_at_center,rgba(0,240,255,0.04)_0%,transparent_60%)] pointer-events-none group-hover:animate-pulse">
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center gap-6">
+                    <i
+                        class="fa-solid fa-file-pdf text-5xl text-purple-400 drop-shadow-[0_0_12px_rgba(189,0,255,0.4)] animate-bounce"></i>
+
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-white tracking-tight leading-none">
+                        Retrieve Engineer Credentials
+                    </h2>
+
+                    <p class="text-sm text-slate-400 max-w-xl leading-relaxed">
+                        Secure a synthesized offline print of my professional engineering capabilities, completed
+                        project parameters, and industrial experiences.
+                    </p>
+
+                    <!-- High-tech preview element -->
+                    <div
+                        class="w-full max-w-md h-32 border border-white/5 bg-cyberdark/40 rounded-lg p-4 flex items-center gap-4 relative overflow-hidden text-left font-mono">
+                        <i class="fa-regular fa-file-lines text-3xl text-slate-500"></i>
+                        <div class="flex-1 flex flex-col gap-1 text-xs">
+                            <span class="text-slate-300 font-bold">Dharani_Dharan_Resume.pdf</span>
+                            <span class="text-slate-500">FORMAT: PDF Document</span>
+                            <span class="text-slate-500">SIZE: 1.24 MB</span>
+                        </div>
+                        <div class="absolute right-4 bottom-4 flex gap-1 items-center text-[10px] text-cyan-400">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span> SECURED_NODE
+                        </div>
+                    </div>
+
+                    <a href="assets/DHARANIDHARAN_RESUME.pdf" download="Dharanidharan_Resume.pdf"
+                        class="hud-cyber-btn hud-cyber-btn-cyan cursor-none mt-4 py-3 px-8">
+                        <span>Download Credentials</span>
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. Contact Section -->
+        <section id="contact" class="py-24 border-b border-white/5 relative z-10 scroll-mt-20">
+            <h2 class="section-title text-3xl md:text-5xl font-extrabold text-white">Transmit <span
+                    class="text-purple-400 drop-shadow-[0_0_8px_rgba(189,0,255,0.3)]">Telemetry</span></h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mt-12 text-left">
+                <!-- Info Hub Left -->
+                <div class="lg:col-span-5 glass-panel p-8 border-white/5 flex flex-col justify-between shadow-lg">
+                    <div class="card-spotlight"></div>
+                    <div class="relative z-10 flex flex-col gap-6 w-full">
+                        <div>
+                            <h3 class="text-xl font-bold text-white font-mono flex items-center gap-2">
+                                <i class="fa-solid fa-satellite-dish text-cyan-400"></i> Telemetry Terminal
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed mt-2 font-mono">
+                                Establish direct data transmissions for core engineering research, software design
+                                projects, or institutional placements.
+                            </p>
+                        </div>
+
+                        <!-- Telemetry coordinates -->
+                        <div class="flex flex-col gap-4 text-xs font-mono border-t border-b border-white/5 py-6">
+                            <div class="flex items-center gap-4">
+                                <i class="fa-solid fa-envelope text-cyan-400 text-lg w-5"></i>
+                                <div>
+                                    <p class="text-[10px] text-slate-500 uppercase leading-none">Transmission Address
+                                    </p>
+                                    <p class="text-slate-300 mt-1">dharani@example.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <i class="fa-solid fa-phone text-purple-400 text-lg w-5"></i>
+                                <div>
+                                    <p class="text-[10px] text-slate-500 uppercase leading-none">Telecommunication Lines
+                                    </p>
+                                    <p class="text-slate-300 mt-1">+91 XXXXX XXXXX</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <i class="fa-solid fa-location-crosshairs text-pink-400 text-lg w-5"></i>
+                                <div>
+                                    <p class="text-[10px] text-slate-500 uppercase leading-none">Operational Coordinates
+                                    </p>
+                                    <p class="text-slate-300 mt-1">Chennai, Tamil Nadu, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="mt-8 relative z-10 flex items-center justify-between font-mono text-[9px] text-slate-500 bg-white/5 py-2 px-4 rounded border border-white/5">
+                        <span>SYS_STATUS: STANDBY</span>
+                        <span>LATENCY: 12ms</span>
+                    </div>
+                </div>
+
+                <!-- Transmission Matrix Right -->
+                <div class="lg:col-span-7 glass-panel p-8 border-white/5 flex flex-col justify-between shadow-lg">
+                    <div class="card-spotlight"></div>
+                    <form id="cyber-contact-form" class="relative z-10 flex flex-col gap-6 w-full" autocomplete="off">
+                        <h3
+                            class="text-lg font-bold text-white font-mono flex items-center gap-2 border-b border-white/5 pb-2">
+                            <i class="fa-solid fa-arrow-down-up-lock text-purple-400"></i> Stream Datagram
+                        </h3>
+
+                        <!-- Inputs -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Name -->
+                            <div class="flex flex-col gap-1 relative font-mono">
+                                <input type="text" id="contact-name" name="name" required
+                                    class="bg-white/5 border border-white/10 rounded px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:bg-white/10 transition-colors w-full"
+                                    placeholder="OPERATOR NAME">
+                            </div>
+                            <!-- Email -->
+                            <div class="flex flex-col gap-1 relative font-mono">
+                                <input type="email" id="contact-email" name="email" required
+                                    class="bg-white/5 border border-white/10 rounded px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:bg-white/10 transition-colors w-full"
+                                    placeholder="DATAGRAM PORT ADDRESS">
+                            </div>
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="flex flex-col gap-1 relative font-mono">
+                            <input type="text" id="contact-subject" name="subject" required
+                                class="bg-white/5 border border-white/10 rounded px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:bg-white/10 transition-colors w-full"
+                                placeholder="TRANSMISSION HEADER SUBJECT">
+                        </div>
+
+                        <!-- Message -->
+                        <div class="flex flex-col gap-1 relative font-mono">
+                            <textarea id="contact-message" name="message" required rows="4"
+                                class="bg-white/5 border border-white/10 rounded px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:bg-white/10 transition-colors w-full"
+                                placeholder="TRANSMISSION DATA PAYLOAD..."></textarea>
+                        </div>
+
+                        <div class="flex justify-end items-center gap-4">
+                            <div id="form-validation-feedback" class="font-mono text-[10px] text-slate-500">
+                                STANDBY // PENDING DATA
+                            </div>
+                            <button type="submit" id="form-submit-btn"
+                                class="hud-cyber-btn hud-cyber-btn-cyan cursor-none py-2 px-6">
+                                <span>TRANSMIT</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 13. System Footer -->
+    <footer
+        class="w-full border-t border-white/5 py-12 px-4 relative z-10 glass-panel border-r-0 border-l-0 border-b-0 mt-20">
+        <div
+            class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            <div class="flex flex-col gap-2">
+                <a href="#home" class="text-lg font-black tracking-tighter text-white cursor-none">
+                    Dharani<span class="text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.4)]">.ECE</span>
+                </a>
+                <p class="text-xs text-slate-500 font-mono">
+                    System Operator: Dharani Dharan // ECE Undergraduate Core.
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end gap-3 text-right">
+                <div class="flex items-center gap-4 text-slate-400">
+                    <a href="https://github.com" target="_blank"
+                        class="hover:text-cyan-400 transition-colors cursor-none"><i
+                            class="fa-brands fa-github text-sm"></i></a>
+                    <a href="https://linkedin.com" target="_blank"
+                        class="hover:text-cyan-400 transition-colors cursor-none"><i
+                            class="fa-brands fa-linkedin-in text-sm"></i></a>
+                    <a href="mailto:dharani@example.com" class="hover:text-cyan-400 transition-colors cursor-none"><i
+                            class="fa-solid fa-envelope text-sm"></i></a>
+                </div>
+                <p class="text-[10px] text-slate-600 font-mono">
+                    &copy; 2026 Dharani Dharan. All rights reserved. Synthesized with expert precision.
+                </p>
+                <p class="text-[9px] text-slate-700 font-mono uppercase tracking-widest leading-none">
+                    Built with passion and futuristic vision
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Scroll-to-Top Indicator -->
+    <button id="scroll-to-top"
+        class="fixed bottom-6 right-6 w-10 h-10 rounded-md border border-white/10 bg-cyberdark/60 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/30 flex items-center justify-center shadow-lg transition-all duration-300 cursor-none opacity-0 invisible z-30"
+        aria-label="Return back to landing node">
+        <i class="fa-solid fa-angle-up text-sm"></i>
+    </button>
+
+    <!-- Global Image Lightbox Modal -->
+    <div id="lightbox-modal" class="flex">
+        <button class="lightbox-close cursor-none">&times;</button>
+        <div class="lightbox-content-wrapper p-2">
+            <img class="lightbox-img" id="lightbox-img" alt="Digital Credential Zoom View" src="">
+            <div id="lightbox-caption"
+                class="absolute bottom-[-30px] left-0 text-center w-full font-mono text-xs text-slate-400">
+                Verification Details
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
